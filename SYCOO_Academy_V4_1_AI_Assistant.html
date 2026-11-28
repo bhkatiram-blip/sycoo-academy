@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; connect-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<title>SYCOO | Ethical Hacker Master Academy V3.0</title>
+<style>
+:root{--bg:#080d12;--panel:#101922;--panel2:#14212c;--line:#243541;--text:#e8f0f5;--muted:#9aabb7;--green:#35e59a;--cyan:#57c7e8;--red:#ff7272;--yellow:#f4ca69}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#102a2c 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.55 system-ui,Segoe UI,Arial}
+header{padding:28px max(20px,calc((100% - 1200px)/2));border-bottom:1px solid var(--line);background:#091117eF;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border:1px solid var(--green);color:var(--green);display:grid;place-items:center;font-weight:900;border-radius:12px;letter-spacing:-2px}
+h1{font-size:clamp(22px,4vw,32px);margin:0;letter-spacing:.5px}header p{margin:4px 0 0;color:var(--muted)}
+nav{display:flex;gap:8px;overflow:auto;padding:12px max(20px,calc((100% - 1200px)/2));background:#0b131a;border-bottom:1px solid var(--line);position:sticky;top:106px;z-index:4}
+nav button,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:9px 13px;border-radius:9px;cursor:pointer;white-space:nowrap}nav button.active,.btn.primary{border-color:var(--green);color:var(--green);background:#103025}
+main{max-width:1200px;margin:24px auto;padding:0 18px 60px}.view{display:none}.view.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{background:linear-gradient(145deg,var(--panel),#0e171f);border:1px solid var(--line);border-radius:14px;padding:17px;min-width:0}.span3{grid-column:span 3}.span4{grid-column:span 4}.span5{grid-column:span 5}.span6{grid-column:span 6}.span7{grid-column:span 7}.span8{grid-column:span 8}.span12{grid-column:span 12}
+.kpi{font-size:28px;font-weight:800;color:var(--green)}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}h2{font-size:23px;margin:0 0 14px}h3{font-size:17px;margin:0 0 8px}h4{margin:14px 0 6px;color:var(--cyan)}
+.progress{height:9px;background:#25343d;border-radius:20px;overflow:hidden;margin:8px 0}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--cyan));width:0}
+input,textarea,select{width:100%;padding:10px;background:#091219;color:var(--text);border:1px solid var(--line);border-radius:8px;margin:5px 0 12px;font:inherit}textarea{min-height:95px;resize:vertical}label{font-size:13px;color:var(--muted)}.btn{margin:4px 4px 4px 0}.btn.danger{color:var(--red)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.phase{border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}.phase summary{padding:14px;background:#111e27;cursor:pointer;font-weight:700}.phasebody{padding:14px}.task{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-bottom:1px solid #1c2b34}.task input{width:auto;margin:4px 0 0;accent-color:var(--green)}.task.done span{text-decoration:line-through;color:#82939e}
+.pill{display:inline-block;border:1px solid #34505d;border-radius:99px;padding:2px 8px;color:var(--cyan);font-size:11px;margin:2px}.notice{border-left:3px solid var(--yellow);padding:10px 13px;background:#211e14;border-radius:7px;color:#e9d9ac}
+table{width:100%;border-collapse:collapse}td,th{padding:9px;border-bottom:1px solid var(--line);text-align:left;font-size:13px}th{color:var(--cyan)}
+.quizopt{display:block;padding:9px;border:1px solid var(--line);border-radius:8px;margin:7px 0;cursor:pointer}.quizopt input{width:auto;margin-right:8px}.result{padding:12px;border-radius:8px;background:#10251d;margin-top:10px}
+footer{text-align:center;color:var(--muted);padding:25px;border-top:1px solid var(--line)}
+@media(max-width:800px){.span3,.span4,.span5,.span6,.span7,.span8{grid-column:span 12}nav{top:106px}header{position:relative}nav{top:0}}
+
+/* Version 3.0 enhancements */
+.brand{flex-wrap:wrap;justify-content:space-between}.brandcopy{flex:1;min-width:220px}
+.theme-toggle{margin-left:auto}
+input[type=search]{margin:10px 0 16px;border-color:#36505d}
+.learning-card{grid-column:span 4;min-height:170px}
+.learning-card .tagline{color:var(--green);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.learning-card p{color:var(--muted);margin-bottom:0}
+:root[data-theme="light"]{--bg:#eef3f6;--panel:#fff;--panel2:#e5edf2;--line:#c8d5dd;--text:#14232d;--muted:#526674;--green:#087d51;--cyan:#087c9d;--red:#b52d37;--yellow:#7b5b0a}
+:root[data-theme="light"] body{background:radial-gradient(circle at 80% 0,#d7eee7 0,transparent 32%),var(--bg)}
+:root[data-theme="light"] header{background:#f5f9fbeF}
+:root[data-theme="light"] nav{background:#e5edf2}
+:root[data-theme="light"] .phase summary{background:#e8f0f4}
+:root[data-theme="light"] input,:root[data-theme="light"] textarea,:root[data-theme="light"] select{background:#fff;color:var(--text)}
+:root[data-theme="light"] .notice{background:#fff7df;color:#5c4918}
+.achievement{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--panel2)}
+.achievement strong{display:block;color:var(--green);font-size:14px}
+@media(max-width:800px){.learning-card{grid-column:span 12}.brand{align-items:flex-start}.theme-toggle{margin:8px 0 0}}
+
+
+/* SYCOO AI Assistant — isolated add-on; existing academy styles remain intact */
+#sycoo-ai-launcher{position:fixed;right:22px;bottom:22px;z-index:9998;width:62px;height:62px;border:1px solid #35e59a;border-radius:50%;background:linear-gradient(145deg,#123d31,#0c1b20);color:#e8fff5;box-shadow:0 10px 35px #0008;cursor:pointer;font-size:25px;display:grid;place-items:center}
+#sycoo-ai-launcher:hover{transform:translateY(-2px);box-shadow:0 14px 40px #000a}
+#sycoo-ai-panel{position:fixed;right:22px;bottom:96px;z-index:9999;width:min(410px,calc(100vw - 28px));height:min(620px,calc(100dvh - 125px));display:none;flex-direction:column;overflow:hidden;border:1px solid #2c4b55;border-radius:18px;background:#0b141b;color:#e8f0f5;box-shadow:0 20px 70px #000b;font:14px/1.45 system-ui,Segoe UI,Arial}
+#sycoo-ai-panel.open{display:flex}
+#sycoo-ai-panel *{box-sizing:border-box}
+#sycoo-ai-panel .ai-head{display:flex;align-items:center;gap:11px;padding:14px 15px;background:linear-gradient(120deg,#102b2b,#101a25);border-bottom:1px solid #263b45}
+#sycoo-ai-panel .ai-avatar{width:38px;height:38px;border-radius:12px;background:#123c30;border:1px solid #35e59a;color:#67f0b4;display:grid;place-items:center;font-weight:900}
+#sycoo-ai-panel .ai-title{font-weight:800;font-size:14px}
+#sycoo-ai-panel .ai-status{font-size:11px;color:#9aabb7}
+#sycoo-ai-panel .ai-head-actions{margin-left:auto;display:flex;gap:6px}
+#sycoo-ai-panel button{font:inherit;cursor:pointer}
+#sycoo-ai-panel .ai-icon-btn{border:1px solid #304650;background:#14232c;color:#dce8ed;border-radius:8px;padding:7px 9px}
+#sycoo-ai-panel .ai-messages{flex:1;overflow:auto;padding:15px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
+#sycoo-ai-panel .ai-msg{max-width:88%;padding:10px 12px;border-radius:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+#sycoo-ai-panel .ai-msg.assistant{align-self:flex-start;background:#14232c;border:1px solid #263d48;color:#e8f0f5;border-bottom-left-radius:4px}
+#sycoo-ai-panel .ai-msg.user{align-self:flex-end;background:#123a2d;border:1px solid #22664c;color:#eafff4;border-bottom-right-radius:4px}
+#sycoo-ai-panel .ai-typing{color:#9aabb7;font-size:12px;padding:0 15px 8px;display:none}
+#sycoo-ai-panel .ai-quick{display:flex;gap:7px;overflow-x:auto;padding:0 13px 11px}
+#sycoo-ai-panel .ai-quick button{white-space:nowrap;border:1px solid #34505d;border-radius:99px;background:#101f28;color:#bfe8d7;padding:7px 10px;font-size:11px}
+#sycoo-ai-panel .ai-compose{display:flex;align-items:flex-end;gap:8px;padding:11px;border-top:1px solid #263b45;background:#0d171e}
+#sycoo-ai-panel #sycoo-ai-input{flex:1;min-width:0;max-height:120px;resize:none;border:1px solid #304650;border-radius:12px;background:#081117;color:#e8f0f5;padding:11px;margin:0;font:14px/1.4 system-ui,Segoe UI,Arial;outline:none}
+#sycoo-ai-panel #sycoo-ai-input:focus{border-color:#35e59a;box-shadow:0 0 0 2px #35e59a22}
+#sycoo-ai-panel #sycoo-ai-send{border:1px solid #35e59a;background:#103528;color:#65edb2;border-radius:11px;padding:11px 14px;font-weight:800}
+#sycoo-ai-panel #sycoo-ai-send:disabled{opacity:.45;cursor:not-allowed}
+#sycoo-ai-panel .ai-foot{font-size:10px;color:#82939e;text-align:center;padding:0 10px 9px;background:#0d171e}
+@media(max-width:560px){
+ #sycoo-ai-launcher{right:15px;bottom:15px;width:58px;height:58px}
+ #sycoo-ai-panel{right:0;bottom:0;width:100vw;height: min(88dvh,760px);max-height:calc(100dvh - 8px);border-radius:18px 18px 0 0}
+}
+
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">S//</div><div class="brandcopy"><h1>SYCOO ETHICAL HACKER MASTER ACADEMY</h1><p>Learn ethically. Practice legally. Build real skills.</p></div><button class="btn theme-toggle" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Toggle light and dark theme">☀ / ☾ Theme</button></div></header>
+<nav id="nav">
+<button class="active" data-view="dashboard">Dashboard</button><button data-view="learn">Learning Hub</button><button data-view="roadmap">Master Roadmap</button><button data-view="planner">Daily Planner</button><button data-view="labs">Practice Labs</button><button data-view="exam">Exam Center</button><button data-view="notes">Notes</button><button data-view="projects">Projects</button><button data-view="career">Career & Skills</button><button data-view="backup">Backup</button>
+</nav>
+<main>
+<section id="dashboard" class="view active">
+<h2>Mission Control</h2><p class="muted">Your personal learning command center. Start with fundamentals; do not skip foundations.</p>
+<div class="grid">
+<div class="card span3"><div class="small">Overall roadmap progress</div><div class="kpi" id="overall">0%</div><div class="progress"><span id="overallbar"></span></div></div>
+<div class="card span3"><div class="small">Topics completed</div><div class="kpi" id="doneTopics">0</div><div class="small" id="allTopics">of 0 topics</div></div>
+<div class="card span3"><div class="small">Completed stages</div><div class="kpi" id="doneStages">0/15</div><div class="small">Stage completion</div></div>
+<div class="card span3"><div class="small">Study reports saved</div><div class="kpi" id="reportCount">0</div><div class="small">Your learning history</div></div>
+<div class="card span7"><h3>Today's 2-hour study routine</h3><table><tr><td>30 min</td><td>Concept learning / reading</td></tr><tr><td>60 min</td><td>Legal hands-on lab / guided practice</td></tr><tr><td>20 min</td><td>Notes, commands and diagrams</td></tr><tr><td>10 min</td><td>Recall, quiz and plan next session</td></tr></table></div>
+<div class="card span5"><h3>Current mission</h3><p id="nextMission" class="muted">Open the roadmap and begin Stage 1.</p><button class="btn primary" onclick="showView('roadmap')">Continue learning →</button><div class="notice" style="margin-top:12px">Golden rule: practice only on your own devices, intentionally vulnerable training labs, or systems where you have explicit written permission.</div></div>
+<div class="card span12"><h3>Achievements</h3><div id="achievements" class="grid"></div></div><div class="card span12"><h3>Recent study reports</h3><div id="recentReports" class="muted">No reports yet. Save your first daily report in Daily Planner.</div></div>
+</div></section>
+
+<section id="learn" class="view"><h2>Learning Hub</h2><p class="muted">Short Hinglish-friendly concept notes to build strong foundations. Use these as a starting point, then make your own notes and practise in a legal lab.</p><input id="learnSearch" type="search" placeholder="Search concepts: RAM, DNS, Linux, CIA..." oninput="renderLearningHub()"><div id="learningCards" class="grid"></div><div class="notice" style="margin-top:14px">Learning rule: understand the concept first, practise only in your own device or an explicitly authorized training environment.</div></section>
+<section id="roadmap" class="view"><h2>15-Stage Master Roadmap</h2><p class="muted">Each stage contains topics and a safe milestone. Complete the foundations before moving forward.</p><input id="roadmapSearch" type="search" placeholder="Search stages and topics..." oninput="renderRoadmap()"><div id="roadmapList"></div></section>
+
+<section id="planner" class="view"><h2>Daily Planner & Study Journal</h2><div class="grid">
+<div class="card span5"><h3>Today's study log</h3><label>Date</label><input type="date" id="logDate"><label>Time studied (minutes)</label><input type="number" id="minutes" min="0" max="1440" placeholder="120"><label>What did you learn?</label><textarea id="learned" placeholder="Concepts, definitions, diagrams..."></textarea><label>What did you practise?</label><textarea id="practised" placeholder="Lab name and what you observed..."></textarea><label>Challenges / doubts</label><textarea id="challenges" placeholder="What was difficult?"></textarea><label>Next session target</label><textarea id="target" placeholder="One clear next step..."></textarea><button class="btn primary" onclick="saveReport()">Save study report</button></div>
+<div class="card span7"><h3>Study history</h3><div id="reports"></div></div>
+<div class="card span12"><h3>Weekly review checklist</h3><div id="weeklyChecks"></div></div></div></section>
+
+<section id="labs" class="view"><h2>Legal Practice Lab Library</h2><p class="muted">Use the exercises below as controlled learning activities. Never test public websites, neighbours' Wi-Fi, accounts or networks without written authorization.</p><div id="labList"></div></section>
+
+<section id="exam" class="view"><h2>Exam Center</h2><div class="grid"><div class="card span4"><h3>Knowledge check</h3><p class="muted">Beginner foundation quiz. Answer all questions, then submit for your score and explanations.</p><button class="btn primary" onclick="startQuiz()">Start / Restart quiz</button><div id="scoreSummary"></div></div><div class="card span8"><div id="quizArea" class="muted">Select Start Quiz to begin.</div></div><div class="card span12"><h3>Exam history</h3><div id="examHistory"></div></div></div></section>
+
+<section id="notes" class="view"><h2>Knowledge Base & Personal Notes</h2><div class="grid"><div class="card span4"><h3>New note</h3><label>Topic / title</label><input id="noteTitle" placeholder="e.g. DNS basics"><label>Category</label><select id="noteCategory"><option>Networking</option><option>Linux</option><option>Windows</option><option>Programming</option><option>Web Security</option><option>Blue Team</option><option>Forensics</option><option>Cloud</option><option>Career</option></select><label>Your notes</label><textarea id="noteBody" placeholder="Write in your own words..."></textarea><button class="btn primary" onclick="saveNote()">Save note</button></div><div class="card span8"><h3>Saved notes</h3><div id="noteList"></div></div></div></section>
+
+<section id="projects" class="view"><h2>Portfolio Project Center</h2><p class="muted">Build evidence of skill: problem statement, method, screenshots with secrets removed, findings, fixes and lessons learned.</p><div id="projectList"></div><div class="card" style="margin-top:14px"><h3>Add your own project</h3><label>Project name</label><input id="projectName" placeholder="Project title"><label>Scope / objective</label><textarea id="projectDesc" placeholder="What will you build or investigate in your own lab?"></textarea><button class="btn primary" onclick="addProject()">Add project</button></div></section>
+
+<section id="career" class="view"><h2>Skills, Certifications & Career Readiness</h2><div class="grid"><div class="card span6"><h3>Skill self-assessment</h3><p class="muted">Rate yourself honestly. Revisit monthly; this is not a certification.</p><div id="skills"></div><button class="btn primary" onclick="saveSkills()">Save skill ratings</button></div><div class="card span6"><h3>Certification tracker</h3><label>Certification / course name</label><input id="certName" placeholder="Course or certificate name"><label>Provider</label><input id="certProvider" placeholder="Issuing organization"><label>Status</label><select id="certStatus"><option>Planning</option><option>Learning</option><option>Completed</option></select><button class="btn primary" onclick="addCert()">Add to tracker</button><div id="certList"></div></div><div class="card span12"><h3>Career preparation checklist</h3><div id="careerChecks"></div></div><div class="card span12"><h3>Portfolio / resume essentials</h3><ul><li>One-page resume with truthful education, skills and projects.</li><li>GitHub repository containing safe scripts, documentation and lab write-ups; never upload passwords, tokens or private data.</li><li>For every project: scope, authorization, methodology, evidence, remediation and learning.</li><li>Practise explaining networking, Linux, HTTP, access control, logs and basic security concepts clearly.</li><li>Apply only to roles whose eligibility and age requirements you meet; never pay a recruiter for a guaranteed job.</li></ul></div></div></section>
+
+<section id="backup" class="view"><h2>Data Backup & Settings</h2><div class="grid"><div class="card span6"><h3>Export your progress</h3><p class="muted">Download a JSON backup of topics, notes, reports, quizzes, projects and career records.</p><button class="btn primary" onclick="exportData()">Export backup</button></div><div class="card span6"><h3>Restore backup</h3><p class="muted">Choose a backup JSON file previously exported from this academy.</p><input type="file" id="importFile" accept=".json,application/json"><button class="btn" onclick="importData()">Restore backup</button></div><div class="card span12"><h3>Security status & limitations</h3>
+<div class="notice" style="margin:10px 0">
+<strong>Local-only protection:</strong> This version improves browser-side input and backup handling,
+but data in localStorage is not encrypted and is not protected from someone who can access your
+Windows account or browser profile. Do not store passwords, OTPs, API keys or private records here.
+For real user accounts, encrypted server-side storage and HTTPS, deploy a backend.
+</div>
+<h3>Important settings & limitations</h3><ul><li>Your information is saved in this browser on this device using local storage.</li><li>Clearing browser data may erase progress. Export backups regularly.</li><li>This offline website has no account, cloud sync, teacher dashboard or automatic push notifications.</li><li>It tracks learning; it does not grant official certificates or guarantee employment.</li></ul><button class="btn danger" onclick="resetData()">Reset all local progress</button></div></div></section>
+</main><footer>SYCOO Academy • Ethical learning only • Version 3.0 • Built for disciplined practice</footer>
+
+<!-- SYCOO AI Assistant: additive widget, existing academy sections are unchanged -->
+<button id="sycoo-ai-launcher" type="button" aria-label="Open SYCOO AI Assistant" aria-expanded="false" title="Chat with SYCOO AI">✦</button>
+<section id="sycoo-ai-panel" role="dialog" aria-label="SYCOO AI Assistant" aria-modal="false">
+  <div class="ai-head">
+    <div class="ai-avatar">S//</div>
+    <div><div class="ai-title">SYCOO AI Assistant</div><div class="ai-status" id="sycoo-ai-status">Academy learning assistant</div></div>
+    <div class="ai-head-actions">
+      <button class="ai-icon-btn" id="sycoo-ai-new" type="button" title="New chat" aria-label="New chat">↻</button>
+      <button class="ai-icon-btn" id="sycoo-ai-close" type="button" title="Close chat" aria-label="Close chat">×</button>
+    </div>
+  </div>
+  <div class="ai-messages" id="sycoo-ai-messages" aria-live="polite">
+    <div class="ai-msg assistant">Namaste! I’m SYCOO AI. I can explain computer fundamentals, networking, Linux, programming and defensive cybersecurity in simple Hinglish. Ask me anything to get started.</div>
+  </div>
+  <div class="ai-typing" id="sycoo-ai-typing">SYCOO AI is thinking…</div>
+  <div class="ai-quick" id="sycoo-ai-quick">
+    <button type="button" data-prompt="Explain RAM, ROM, PROM, EPROM and EEPROM in Hinglish.">Memory types</button>
+    <button type="button" data-prompt="Teach me DNS with a simple example in Hinglish.">DNS basics</button>
+    <button type="button" data-prompt="Give me a beginner Linux learning lesson.">Linux lesson</button>
+  </div>
+  <form class="ai-compose" id="sycoo-ai-form">
+    <textarea id="sycoo-ai-input" rows="1" maxlength="4000" placeholder="Message SYCOO AI…" aria-label="Message SYCOO AI"></textarea>
+    <button id="sycoo-ai-send" type="submit">Send ↑</button>
+  </form>
+  <div class="ai-foot">AI responses can be inaccurate. Never share passwords, OTPs, API keys or private data.</div>
+</section>
+
+
+<script>
+const stages=[
+["Computer & IT Fundamentals","2 weeks",["Computer hardware: CPU, RAM, storage, motherboard","Operating systems: purpose, files, processes and users","Binary, decimal, hexadecimal and data units","Files, folders, permissions and backups","Virtualization concepts and safe lab setup","Troubleshooting and technical documentation"],"Create a system-information report for your own computer."],
+["Networking Fundamentals","6 weeks",["OSI and TCP/IP models","IPv4, IPv6, subnet masks and private/public IPs","MAC addresses, ARP and switching concepts","DNS, DHCP, NAT and routing","TCP vs UDP, ports and common protocols","HTTP/HTTPS, TLS, SMTP, SSH and FTP concepts","Wi-Fi security concepts and home-router hardening","Read packet captures from your own lab"],"Draw your home-lab network diagram and explain a DNS lookup."],
+["Linux Fundamentals","5 weeks",["Linux distributions, terminal and filesystem","Navigation and file operations","Users, groups and permissions","Processes, services and package managers","Text processing, pipes and redirection","Logs, system information and shell basics","SSH concepts and secure configuration","Backups and updates"],"Create a Linux command reference and administer a local test VM."],
+["Windows & System Security","3 weeks",["Windows accounts, groups and permissions","Task Manager, Services and Event Viewer","PowerShell fundamentals for administration","Windows Defender and Firewall concepts","Updates, backups and recovery","Basic endpoint hardening"],"Prepare a Windows security-baseline checklist for your own PC."],
+["Programming Fundamentals","6 weeks",["Python syntax, variables and data types","Conditions, loops and functions","Lists, dictionaries and file handling","Exceptions, modules and virtual environments","JSON, CSV and basic APIs","Git, debugging and clean code","Safe scripting: log parsing and file inventory"],"Write a Python script that summarizes a sample log file."],
+["Cybersecurity Fundamentals","4 weeks",["Confidentiality, integrity and availability","Threat, vulnerability, risk and control","Authentication, authorization and MFA","Encryption, hashing and certificates","Security policies, backups and patching","Phishing awareness and safe reporting","Responsible disclosure and written authorization"],"Create a personal threat model and security checklist."],
+["Web Technologies & Security","6 weeks",["How browsers, servers and HTTP work","HTML, CSS, JavaScript and forms basics","Cookies, sessions and authentication concepts","Same-origin policy and browser security","OWASP Top 10 concepts and mitigations","Input validation, output encoding and access control","Secure coding and defensive testing in training labs"],"Build a small local demo website and document its security controls."],
+["Security Tools & Analysis","4 weeks",["Wireshark: inspect your own sample traffic","Nmap concepts: authorized asset inventory only","Browser developer tools and HTTP inspection","Sysinternals / system monitoring concepts","Hashing and file-integrity verification","Vulnerability scanner concepts and safe lab use","Evidence handling and tool limitations"],"Analyse a provided/sample packet capture and write observations."],
+["Vulnerability Assessment","4 weeks",["Asset inventory and scope definition","CVE, CVSS and vulnerability lifecycle","False positives and validation principles","Prioritization by risk and business impact","Patch verification and remediation tracking","Clear vulnerability report writing"],"Assess a deliberately vulnerable training VM and write a remediation report."],
+["Ethical Penetration Testing Methodology","6 weeks",["Written permission, scope and rules of engagement","Planning, safety limits and communication","Passive information gathering concepts","Controlled lab assessment methodology","Evidence collection without accessing real user data","Risk rating and remediation recommendations","Retesting and responsible report delivery"],"Complete a guided beginner lab and submit a professional report; no public targets."],
+["Digital Forensics","4 weeks",["Forensics principles and chain of custody","Disk, file-system and metadata concepts","Hashes and evidence integrity","Windows event logs and timeline concepts","Browser artefacts and privacy boundaries","Incident notes and forensic reporting"],"Create a forensic case worksheet using instructor-provided sample evidence."],
+["SOC & Blue Team","5 weeks",["SOC roles, alerts and triage workflow","Log sources: endpoint, firewall, DNS and web","Windows Event Viewer and Linux logs","SIEM concepts, dashboards and correlation","Incident response lifecycle","Detection logic and false-positive handling","Threat intelligence and MITRE ATT&CK as a taxonomy"],"Analyse sample logs and create a simple incident timeline."],
+["Cloud & Network Security","5 weeks",["Cloud service models and shared responsibility","Identity and access management principles","Network segmentation and firewall rules","Secure storage and configuration concepts","Cloud logging, monitoring and backups","Containers and virtualization security basics"],"Design a secure cloud-lab architecture diagram."],
+["Advanced Security Projects","6+ weeks",["Secure home lab design and documentation","Python defensive automation project","Web app security review in a local training app","Network monitoring dashboard using sample data","Incident response tabletop exercise","Threat model and security architecture review","Peer review, remediation and retesting"],"Publish two polished, fully documented defensive/authorized projects."],
+["Professional & Career Development","Ongoing",["Build a truthful technical resume","GitHub portfolio and clear project write-ups","Communication and technical presentation","Interview practice: networking, Linux and security basics","Certification research and eligibility checks","Internship/job search and professional ethics","Continuous learning and responsible disclosure"],"Present a portfolio project and explain its scope, findings and fixes."]
+];
+
+const learningTopics=[
+["Computer Fundamentals","Hardware","CPU executes instructions; RAM temporarily holds data currently in use; storage keeps files even after shutdown.","Remember: RAM is temporary working memory; SSD/HDD is long-term storage.","CPU, RAM, ROM, motherboard, SSD, HDD"],
+["Computer Fundamentals","Memory types","ROM is non-volatile memory. PROM is programmed once; EPROM can be erased using ultraviolet light; EEPROM can be electrically erased and reprogrammed.","Memory types differ by how data is written, retained and erased.","RAM, ROM, PROM, EPROM, EEPROM"],
+["Networking","DNS","DNS helps translate a human-readable domain name into DNS records, often including an IP address, so devices can locate services.","Think of DNS as the internet's contact directory.","DNS, resolver, A, AAAA, MX"],
+["Networking","DHCP","DHCP automatically provides network configuration such as an IP address, subnet mask, default gateway and DNS server.","DHCP reduces manual configuration on local networks.","DORA: Discover, Offer, Request, Acknowledge"],
+["Networking","TCP vs UDP","TCP provides an ordered, reliable byte stream. UDP is connectionless and has lower protocol overhead, but does not itself guarantee delivery or order.","Choose based on application requirements, not on the idea that one is always better.","TCP, UDP, ports, packets"],
+["Networking","OSI model","The seven conceptual layers are Physical, Data Link, Network, Transport, Session, Presentation and Application.","Use the model to organize troubleshooting and understand where protocols operate.","L1 to L7"],
+["Cybersecurity","CIA triad","Confidentiality limits information access; Integrity protects accuracy and completeness; Availability keeps systems and data usable when needed.","A security control may improve one part of CIA while affecting another.","Confidentiality, Integrity, Availability"],
+["Cybersecurity","Authentication vs authorization","Authentication verifies who or what is requesting access. Authorization decides what that identity is allowed to do.","First prove identity; then check permissions.","MFA, roles, least privilege"],
+["Cybersecurity","Hashing vs encryption","Hashing creates a fixed-length digest for integrity checks and is designed to be one-way. Encryption protects confidentiality and is designed to be reversible with the appropriate key.","A hash is not a password-encryption substitute by itself.","SHA-256, keys, ciphertext"],
+["Windows","Task Manager and Event Viewer","Task Manager helps inspect running apps, processes and resource use. Event Viewer displays Windows logs that can help investigate system and application events.","Observe first; record what you find before changing settings.","Processes, services, logs"],
+["Linux","Filesystem basics","Linux uses a single directory tree rooted at /. Common locations include /home for user files, /etc for configuration and /var/log for many system logs.","Learn navigation and permissions before attempting administration tasks.","/, /home, /etc, /var/log"],
+["Programming","Python variables","A variable is a name that refers to a value. Python commonly uses int, float, str, bool, list and dict data types.","Write small scripts and test them with harmless sample data.","Variables, types, conditions, loops"],
+["Web Security","HTTP and HTTPS","HTTP is an application-layer protocol for web communication. HTTPS is HTTP protected by TLS, helping provide confidentiality and integrity in transit.","HTTPS protects the connection; it does not automatically make a website trustworthy.","HTTP, TLS, certificates"],
+["Cloud","Shared responsibility","Cloud providers secure parts of the underlying cloud infrastructure; customers remain responsible for security tasks that depend on the service model and their configuration.","Always identify which party owns each security control.","IaaS, PaaS, SaaS, IAM"],
+["Blue Team","Log analysis","Logs record events from systems and applications. Analysts use timestamps, sources, event IDs and context to investigate activity.","Use synthetic or instructor-provided logs for practice; protect personal data.","SIEM, triage, timeline"]
+];
+
+const labs=[
+["Networking map","Beginner","Use ipconfig, ping and tracert on your own Windows computer; record what each output means.","Windows Command Prompt","Do not scan networks you do not own or administer."],
+["DNS investigation","Beginner","Use nslookup on a common domain and explain A/AAAA/MX records conceptually.","nslookup / approved DNS lookup","Do not attempt DNS manipulation."],
+["Packet analysis","Beginner","Open an instructor-provided or your own packet capture and identify DNS, TCP handshake and TLS metadata.","Wireshark","Do not capture other people's traffic."],
+["Linux administration","Beginner","In a local VM, create a test user, inspect permissions and review system logs.","Ubuntu / Linux VM","Use a disposable local lab; keep host data backed up."],
+["Python log analyser","Intermediate","Parse a supplied sample log and count event types or timestamps; avoid collecting personal data.","Python","Use synthetic or instructor-provided logs."],
+["Web security learning","Intermediate","Complete a guided lesson in an intentionally vulnerable local training application; focus on understanding fixes.","OWASP Juice Shop / WebGoat local lab","Never test real websites without written permission."],
+["Incident response tabletop","Intermediate","Given a fictional alert, document triage, impact, containment plan and lessons learned.","Sample incident scenario","No live system changes."],
+["Forensics integrity","Intermediate","Calculate hashes for sample files and verify that copies match; document chain of custody.","SHA-256 utility","Use provided sample evidence only."]
+];
+const projects=[
+["Personal cyber safety audit","Beginner","Audit your own devices for updates, screen lock, MFA, backups and recovery options."],
+["Home network documentation","Beginner","Draw a diagram of devices you own/administer; document router security settings without probing neighbours."],
+["Python log analyser","Intermediate","Create a defensive script to parse synthetic logs and produce a summary."],
+["Packet capture explainer","Intermediate","Explain DNS, TCP and TLS metadata from a supplied packet capture."],
+["Local web app security review","Intermediate","Use a deliberately vulnerable local training app; document weaknesses and fixes."],
+["SOC mini investigation","Advanced","Investigate fictional logs, build a timeline and recommend detection improvements."],
+["Security awareness kit","Beginner","Create a short phishing-awareness guide and a safe reporting workflow."],
+["Cloud security architecture","Advanced","Design least-privilege access, logging, backups and segmentation for a fictional app."]
+];
+const questions=[
+["What does CIA stand for in cybersecurity?",["Central Intelligence Agency","Confidentiality, Integrity, Availability","Control, Internet, Access","Cyber Investigation Audit"],1,"CIA is the core security model: confidentiality, integrity and availability."],
+["Which service commonly translates domain names to IP addresses?",["DNS","DHCP","SMTP","SSH"],0,"DNS resolves domain names to records such as IP addresses."],
+["Which command displays IP configuration on Windows?",["ls","ipconfig","chmod","grep"],1,"ipconfig displays Windows network configuration."],
+["What is the main purpose of a firewall?",["Create passwords","Filter network traffic using rules","Edit images","Increase RAM"],1,"A firewall allows or blocks traffic according to configured rules."],
+["Which protocol provides encrypted web communication?",["HTTP","FTP","HTTPS","Telnet"],2,"HTTPS uses TLS to protect web communication."],
+["What is multi-factor authentication?",["Two usernames","More than one independent proof of identity","A longer URL","A type of firewall"],1,"MFA combines factors such as something you know and something you have."],
+["What does a file hash help verify?",["Screen brightness","File integrity","Internet speed","Battery health"],1,"A cryptographic hash can help detect whether file contents changed."],
+["Which is the safest testing target?",["A random public website","A neighbour's Wi-Fi","Your own isolated training lab","A stranger's account"],2,"Only test systems you own or have explicit permission to assess."],
+["What is a CVE?",["A vulnerability identifier system","A coding language","A router brand","An encryption key"],0,"CVE identifiers provide common references for publicly disclosed vulnerabilities."],
+["What should a professional security report include?",["Only screenshots","Scope, evidence, impact and remediation","Passwords","Unverified claims"],1,"A useful report documents authorized scope, reproducible evidence, risk and fixes."]
+];
+
+questions.push(
+["Which component is commonly called the brain of the computer?",["RAM","CPU","SSD","Monitor"],1,"The CPU executes instructions and performs processing."],
+["Which memory is volatile?",["ROM","SSD","RAM","DVD"],2,"RAM normally loses its contents when power is removed."],
+["What does BIOS/UEFI help do?",["Initialize hardware and start the boot process","Create websites","Encrypt every file","Replace the operating system"],0,"Firmware initializes hardware and begins the boot process."],
+["Which is an output device?",["Keyboard","Mouse","Scanner","Monitor"],3,"A monitor presents visual output."],
+["What is an operating system?",["A type of cable","System software that manages hardware and software resources","A web browser only","A spreadsheet"],1,"An operating system manages resources and provides services to applications."],
+["What does IP stand for?",["Internet Protocol","Internal Program","Input Port","Integrated Processor"],0,"IP means Internet Protocol."],
+["Which device forwards packets between networks?",["Switch","Router","Keyboard","Repeater only"],1,"Routers forward packets between networks."],
+["What does a subnet mask identify?",["The monitor size","Network and host portions of an IPv4 address","Wi-Fi password","File type"],1,"A subnet mask separates network and host bits."],
+["Which address is a private IPv4 address?",["8.8.8.8","1.1.1.1","192.168.1.10","203.0.113.8"],2,"192.168.0.0/16 is a private IPv4 range."],
+["What is the default port for HTTPS?",["21","25","80","443"],3,"HTTPS commonly uses TCP port 443."],
+["What is the default port for HTTP?",["80","110","143","3389"],0,"HTTP commonly uses TCP port 80."],
+["Which protocol automatically assigns IP configuration?",["FTP","DHCP","SSH","SNMP"],1,"DHCP can provide IP address and related network settings."],
+["What does MAC address identify?",["A network interface at the link layer","A website title","A user password","A DNS zone"],0,"A MAC address is a link-layer identifier for a network interface."],
+["What is phishing?",["A backup method","A deceptive attempt to obtain sensitive information","A CPU feature","A routing protocol"],1,"Phishing uses deceptive messages or sites to trick people."],
+["What is the principle of least privilege?",["Give everyone admin access","Grant only the access needed for a task","Disable all accounts","Share one password"],1,"Least privilege reduces unnecessary permissions."],
+["What does MFA add?",["More independent verification factors","More usernames only","A faster CPU","A second browser"],0,"MFA uses two or more different factor categories."],
+["Which is a strong password practice?",["Reuse one password everywhere","Share passwords in chat","Use unique long passwords and a password manager","Use your birth date"],2,"Unique passwords reduce the impact of a compromised account."],
+["What is patch management?",["Decorating a computer","Finding, testing and applying software updates","Changing wallpaper","Deleting logs"],1,"Patching addresses bugs and known security issues."],
+["What does a firewall do?",["Filters network traffic according to rules","Repairs a screen","Creates RAM","Translates every domain"],0,"Firewalls enforce traffic rules."],
+["What is encryption primarily used for?",["Confidentiality","Increasing screen resolution","Cooling a CPU","Compressing every file"],0,"Encryption protects information from unauthorized reading."],
+["What is a digital certificate used for in TLS?",["To help bind an identity to a public key","To increase bandwidth","To store browser history","To replace DNS"],0,"Certificates help clients authenticate a server's identity."],
+["What is a virtual machine?",["A software-based emulation of a computer system","A physical keyboard","A type of monitor","A network cable"],0,"A VM runs a guest operating system in a virtualized environment."],
+["Which command lists files in many Linux shells?",["dir only","ls","ipconfig","tasklist"],1,"ls lists directory contents."],
+["Which command shows the current directory in Linux?",["pwd","cd..","mkdir","touch"],0,"pwd prints the working directory."],
+["What does chmod change in Linux?",["File permissions","IP address","Screen brightness","DNS records"],0,"chmod changes file mode permissions."],
+["What is Git commonly used for?",["Version control","Disk formatting","Packet routing","Antivirus scanning"],0,"Git tracks changes to files over time."],
+["What is an API?",["A defined interface for software components to communicate","A type of RAM","A firewall rule only","A hard disk"],0,"APIs define how software components exchange requests and data."],
+["What is a log file?",["A record of events","A graphics card","A type of password","A network topology"],0,"Logs record events that can support troubleshooting and security monitoring."],
+["What should you do before a penetration test?",["Get explicit written authorization and agree on scope","Start scanning random targets","Hide the activity","Collect users' passwords"],0,"Professional testing requires authorization, scope and rules of engagement."],
+["What is responsible disclosure?",["Reporting a vulnerability through an appropriate process while minimizing harm","Publishing private data","Exploiting a system for profit","Deleting evidence"],0,"Responsible disclosure aims to help affected parties fix issues safely."]
+);
+
+const STORAGE_KEY="sycooAcademyV2";
+const MAX_BACKUP_BYTES=2*1024*1024;
+const defaultState={checks:{},reports:[],notes:[],exams:[],projects:[],certs:[],skills:{},careerChecks:{}};
+
+function freshState(){return {checks:{},reports:[],notes:[],exams:[],projects:[],certs:[],skills:{},careerChecks:{}}}
+function isPlainObject(v){return !!v && typeof v==="object" && !Array.isArray(v) && (Object.getPrototypeOf(v)===Object.prototype || Object.getPrototypeOf(v)===null)}
+function cleanText(v,max=5000){return typeof v==="string"?v.slice(0,max):""}
+function validState(d){
+  if(!isPlainObject(d)) return false;
+  const allowed=["checks","reports","notes","exams","projects","certs","skills","careerChecks"];
+  if(Object.keys(d).some(k=>!allowed.includes(k))) return false;
+  if(d.checks!==undefined&&!isPlainObject(d.checks)) return false;
+  if(d.skills!==undefined&&!isPlainObject(d.skills)) return false;
+  if(d.careerChecks!==undefined&&!isPlainObject(d.careerChecks)) return false;
+  for(const k of ["reports","notes","exams","projects","certs"]) if(d[k]!==undefined&&!Array.isArray(d[k])) return false;
+  if((d.reports||[]).length>5000||(d.notes||[]).length>5000||(d.exams||[]).length>5000||(d.projects||[]).length>1000||(d.certs||[]).length>1000) return false;
+  return true;
+}
+function normalizeState(d){
+  const s=freshState();
+  s.checks=Object.fromEntries(Object.entries(d.checks||{}).filter(([k,v])=>/^[0-9]+_[0-9]+$/.test(k)&&typeof v==="boolean"));
+  s.reports=(d.reports||[]).filter(isPlainObject).map(x=>({date:cleanText(x.date,30),minutes:cleanText(String(x.minutes??""),10),learned:cleanText(x.learned),practised:cleanText(x.practised),challenges:cleanText(x.challenges),target:cleanText(x.target)}));
+  s.notes=(d.notes||[]).filter(isPlainObject).map(x=>({title:cleanText(x.title,200),category:cleanText(x.category,60),body:cleanText(x.body),date:cleanText(x.date,30)}));
+  s.exams=(d.exams||[]).filter(isPlainObject).map(x=>({date:cleanText(x.date,30),score:Number.isFinite(Number(x.score))?Math.max(0,Math.min(100,Number(x.score))):0,total:Number.isFinite(Number(x.total))?Math.max(0,Math.min(100,Number(x.total))):0,pct:Number.isFinite(Number(x.pct))?Math.max(0,Math.min(100,Number(x.pct))):0}));
+  s.projects=(d.projects||[]).filter(isPlainObject).map(x=>({name:cleanText(x.name,200),desc:cleanText(x.desc)}));
+  s.certs=(d.certs||[]).filter(isPlainObject).map(x=>({name:cleanText(x.name,200),provider:cleanText(x.provider,200),status:cleanText(x.status,40)}));
+  s.skills=Object.fromEntries(Object.entries(d.skills||{}).filter(([k,v])=>/^[0-9]+$/.test(k)&&Number.isFinite(Number(v))).map(([k,v])=>[k,Math.max(0,Math.min(5,Number(v)))]));
+  s.careerChecks=Object.fromEntries(Object.entries(d.careerChecks||{}).filter(([k,v])=>/^(weekly[0-9]+|c[0-9]+)$/.test(k)&&typeof v==="boolean"));
+  return s;
+}
+function loadState(){
+  try{
+    const raw=localStorage.getItem(STORAGE_KEY);
+    if(!raw) return freshState();
+    if(new Blob([raw]).size>MAX_BACKUP_BYTES) return freshState();
+    const parsed=JSON.parse(raw);
+    return validState(parsed)?normalizeState(parsed):freshState();
+  }catch(e){return freshState()}
+}
+let state=loadState();
+function save(){
+  try{
+    const raw=JSON.stringify(state);
+    if(new Blob([raw]).size>MAX_BACKUP_BYTES){alert("Storage limit reached. Export a backup and remove older records.");return}
+    localStorage.setItem(STORAGE_KEY,raw);
+    renderAll();
+  }catch(e){alert("Browser storage is unavailable or full. Export your progress and check browser settings.")}
+}
+function showView(id){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.view===id));window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+function key(s,t){return s+"_"+t}
+function renderRoadmap(){let out="",q=(document.getElementById("roadmapSearch")?.value||"").toLowerCase().trim();stages.forEach((s,i)=>{let matched=s[0].toLowerCase().includes(q)||s[2].some(t=>t.toLowerCase().includes(q));if(q&&!matched)return;let completed=s[2].filter((_,j)=>state.checks[key(i,j)]).length;out+=`<details class="phase" ${q?"open":""}><summary>STAGE ${String(i+1).padStart(2,"0")} • ${s[0]} <span class="pill">${s[1]}</span><span class="pill">${completed}/${s[2].length} topics</span></summary><div class="phasebody"><div class="progress"><span style="width:${completed/s[2].length*100}%"></span></div><h4>Learning objectives</h4>${s[2].map((t,j)=>`<label class="task ${state.checks[key(i,j)]?"done":""}"><input type="checkbox" ${state.checks[key(i,j)]?"checked":""} onchange="toggleTopic(${i},${j},this.checked)"><span>${t}</span></label>`).join("")}<h4>Stage milestone</h4><p>${s[3]}</p></div></details>`});document.getElementById("roadmapList").innerHTML=out||"<p class=muted>No matching stage or topic found.</p>"}
+function toggleTopic(i,j,v){state.checks[key(i,j)]=v;save()}
+
+function renderLearningHub(){
+ const q=(document.getElementById("learnSearch")?.value||"").toLowerCase().trim();
+ const filtered=learningTopics.filter(t=>!q||t.join(" ").toLowerCase().includes(q));
+ document.getElementById("learningCards").innerHTML=filtered.map(t=>`<div class="card learning-card"><div class="tagline">${esc(t[0])}</div><h3>${esc(t[1])}</h3><p>${esc(t[2])}</p><h4>Easy recall</h4><p>${esc(t[3])}</p><p class="small" style="margin-top:10px">Key terms: ${esc(t[4])}</p></div>`).join("")||"<p class=muted>No matching concept found.</p>";
+}
+function renderAchievements(){
+ const total=stages.reduce((a,s)=>a+s[2].length,0),done=Object.values(state.checks).filter(Boolean).length;
+ const items=[
+ ["First Step","Complete your first roadmap topic",done>=1],
+ ["10 Topics","Complete 10 roadmap topics",done>=10],
+ ["Foundation Builder","Complete 25 roadmap topics",done>=25],
+ ["First Study Log","Save your first study report",state.reports.length>=1],
+ ["Quiz Starter","Complete your first quiz",state.exams.length>=1],
+ ["Project Builder","Add a portfolio project",state.projects.length>=1],
+ ["Roadmap Finisher","Complete all roadmap topics",done>=total]
+ ];
+ document.getElementById("achievements").innerHTML=items.map(a=>`<div class="achievement span3"><strong>${a[2]?"✓ ":"○ "}${a[0]}</strong><span class="small">${a[1]}</span></div>`).join("");
+}
+function toggleTheme(){
+ const root=document.documentElement,light=root.getAttribute("data-theme")==="light";
+ root.setAttribute("data-theme",light?"dark":"light");
+ try{localStorage.setItem("sycooTheme",light?"dark":"light")}catch(e){}
+}
+function loadTheme(){
+ try{const t=localStorage.getItem("sycooTheme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}
+}
+
+function renderDashboard(){renderAchievements();let total=stages.reduce((a,s)=>a+s[2].length,0),done=Object.values(state.checks).filter(Boolean).length,stagesDone=stages.filter((s,i)=>s[2].every((_,j)=>state.checks[key(i,j)])).length,p=Math.round(done/total*100);document.getElementById("overall").textContent=p+"%";document.getElementById("overallbar").style.width=p+"%";document.getElementById("doneTopics").textContent=done;document.getElementById("allTopics").textContent="of "+total+" topics";document.getElementById("doneStages").textContent=stagesDone+"/15";document.getElementById("reportCount").textContent=state.reports.length;let next=stages.findIndex((s,i)=>!s[2].every((_,j)=>state.checks[key(i,j)]));document.getElementById("nextMission").textContent=next<0?"All roadmap topics checked. Review, build projects and deepen your skills.":`Stage ${next+1}: ${stages[next][0]} — ${stages[next][2].find((_,j)=>!state.checks[key(next,j)])}`;document.getElementById("recentReports").innerHTML=state.reports.slice(-3).reverse().map(r=>`<p><b>${r.date}</b> • ${r.minutes||0} min — ${esc(r.learned||"No learning summary")}</p>`).join("")||"No reports yet."}
+function saveReport(){let r={date:val("logDate"),minutes:val("minutes"),learned:val("learned"),practised:val("practised"),challenges:val("challenges"),target:val("target")};if(!r.date){alert("Please select a date.");return}state.reports.push(r);["minutes","learned","practised","challenges","target"].forEach(id=>document.getElementById(id).value="");save()}
+function renderReports(){document.getElementById("reports").innerHTML=state.reports.length?state.reports.slice().reverse().map((r,i)=>`<div class="phase"><summary><b>${esc(r.date)}</b> • ${esc(String(r.minutes||0))} minutes</summary><div class="phasebody"><b>Learned:</b> ${esc(r.learned)}<br><b>Practised:</b> ${esc(r.practised)}<br><b>Challenges:</b> ${esc(r.challenges)}<br><b>Next target:</b> ${esc(r.target)}<br><button class="btn danger" onclick="deleteReport(${state.reports.length-1-i})">Delete</button></div></div>`).join(""):"<p class='muted'>No saved reports.</p>";document.getElementById("weeklyChecks").innerHTML=["Reviewed notes from this week","Completed at least one hands-on lab","Revised weak concepts","Wrote one learning summary","Planned next week's topics"].map((x,i)=>`<label class="task"><input type="checkbox" ${state.careerChecks["weekly"+i]?"checked":""} onchange="state.careerChecks['weekly${i}']=this.checked;save()"><span>${x}</span></label>`).join("")}
+function deleteReport(i){state.reports.splice(i,1);save()}
+function renderLabs(){document.getElementById("labList").innerHTML=labs.map((l,i)=>`<div class="card" style="margin:10px 0"><h3>${i+1}. ${l[0]} <span class="pill">${l[1]}</span></h3><p>${l[2]}</p><p><b>Suggested environment:</b> ${l[3]}</p><p class="small">Safety: ${l[4]}</p></div>`).join("")}
+function startQuiz(){document.getElementById("scoreSummary").innerHTML="";document.getElementById("quizArea").innerHTML=questions.map((q,i)=>`<div class="phase"><div class="phasebody"><b>${i+1}. ${q[0]}</b>${q[1].map((o,j)=>`<label class="quizopt"><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join("")}</div></div>`).join("")+`<button class="btn primary" onclick="submitQuiz()">Submit answers</button>`}
+function submitQuiz(){let score=0,details=questions.map((q,i)=>{let sel=document.querySelector(`input[name=q${i}]:checked`),ans=sel?Number(sel.value):-1,ok=ans===q[2];if(ok)score++;return `<p><b>${i+1}. ${ok?"Correct":"Review"}.</b> ${q[3]}</p>`}).join("");let pct=Math.round(score/questions.length*100);state.exams.push({date:new Date().toLocaleDateString(),score,total:questions.length,pct});save();document.getElementById("scoreSummary").innerHTML=`<div class="result"><b>${score}/${questions.length} • ${pct}%</b><br>${pct>=80?"Strong foundation. Keep practising.": "Review the explanations and try again."}</div>`;document.getElementById("quizArea").insertAdjacentHTML("beforeend",`<div class="card"><h3>Answer review</h3>${details}</div>`)}
+function renderExamHistory(){document.getElementById("examHistory").innerHTML=state.exams.slice().reverse().map(e=>`<p>${esc(e.date)} — <b>${e.score}/${e.total} (${e.pct}%)</b></p>`).join("")||"No exam attempts yet."}
+function saveNote(){let title=val("noteTitle").trim(),body=val("noteBody").trim();if(!title||!body){alert("Enter a title and note.");return}state.notes.push({title,category:val("noteCategory"),body,date:new Date().toLocaleDateString()});document.getElementById("noteTitle").value="";document.getElementById("noteBody").value="";save()}
+function renderNotes(){document.getElementById("noteList").innerHTML=state.notes.slice().reverse().map((n,i)=>`<div class="phase"><summary>${esc(n.title)} <span class="pill">${esc(n.category)}</span> <span class="small">${esc(n.date)}</span></summary><div class="phasebody"><p>${esc(n.body).replace(/\n/g,"<br>")}</p><button class="btn danger" onclick="deleteNote(${state.notes.length-1-i})">Delete</button></div></div>`).join("")||"No notes saved."}
+function deleteNote(i){state.notes.splice(i,1);save()}
+function renderProjects(){document.getElementById("projectList").innerHTML=projects.map((p,i)=>`<div class="card" style="margin:9px 0"><h3>${i+1}. ${p[0]} <span class="pill">${p[1]}</span></h3><p>${p[2]}</p></div>`).join("")+state.projects.map((p,i)=>`<div class="card" style="margin:9px 0"><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><button class="btn danger" onclick="state.projects.splice(${i},1);save()">Remove</button></div>`).join("")}
+function addProject(){let name=val("projectName").trim(),desc=val("projectDesc").trim();if(!name||!desc){alert("Add project name and objective.");return}state.projects.push({name,desc});document.getElementById("projectName").value="";document.getElementById("projectDesc").value="";save()}
+const skillNames=["Computer fundamentals","Networking","Linux","Windows administration","Python","Cybersecurity foundations","Web technologies","Security analysis","Vulnerability management","Incident response / SOC","Digital forensics","Cloud security","Technical reporting"];
+function renderSkills(){document.getElementById("skills").innerHTML=skillNames.map((s,i)=>`<label>${s} <b id="skillv${i}">${state.skills[i]||0}/5</b></label><input type="range" min="0" max="5" value="${state.skills[i]||0}" id="skill${i}" oninput="document.getElementById('skillv${i}').textContent=this.value+'/5'">`).join("")}
+function saveSkills(){skillNames.forEach((s,i)=>state.skills[i]=Number(val("skill"+i)));save();alert("Skill ratings saved. Reassess monthly using evidence from your projects.")}
+function addCert(){let name=val("certName").trim();if(!name){alert("Enter a name.");return}state.certs.push({name,provider:val("certProvider"),status:val("certStatus")});document.getElementById("certName").value="";document.getElementById("certProvider").value="";save()}
+function renderCerts(){document.getElementById("certList").innerHTML=state.certs.map((c,i)=>`<p>${esc(c.name)} — ${esc(c.provider)} <span class="pill">${esc(c.status)}</span> <button class="btn danger" onclick="state.certs.splice(${i},1);save()">×</button></p>`).join("")}
+const careerItems=["I can explain the OSI and TCP/IP models in my own words","I can use basic Linux terminal commands","I can explain HTTP, DNS, TLS and common ports","I can write and debug a small Python script","I understand authorization, scope and responsible disclosure","I have at least two documented safe projects","My resume is accurate and updated","I can explain a security finding and its remediation"];
+function renderCareerChecks(){document.getElementById("careerChecks").innerHTML=careerItems.map((x,i)=>`<label class="task"><input type="checkbox" ${state.careerChecks["c"+i]?"checked":""} onchange="state.careerChecks['c${i}']=this.checked;save()"><span>${x}</span></label>`).join("")}
+function renderAll(){renderLearningHub();renderRoadmap();renderDashboard();renderReports();renderLabs();renderExamHistory();renderNotes();renderProjects();renderSkills();renderCerts();renderCareerChecks()}
+function val(id){return document.getElementById(id).value}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download="SYCOO-Academy-Backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function importData(){
+  const f=document.getElementById("importFile").files[0];
+  if(!f){alert("Choose a backup JSON file first.");return}
+  if(f.size>MAX_BACKUP_BYTES){alert("Backup file is too large. Maximum size is 2 MB.");return}
+  if(!/\\.json$/i.test(f.name)){alert("Please choose a JSON backup file.");return}
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const d=JSON.parse(String(r.result||""));
+      if(!validState(d)) throw new Error("Invalid backup structure");
+      if(!confirm("Restore this backup and replace the progress currently saved in this browser?")) return;
+      state=normalizeState(d);
+      save();
+      alert("Backup checked and restored.");
+    }catch(e){alert("Invalid, unsupported, or corrupted backup file. Existing progress was not changed.");}
+  };
+  r.onerror=()=>alert("Could not read the selected backup file.");
+  r.readAsText(f);
+}
+function resetData(){if(confirm("This permanently clears all SYCOO Academy progress stored in this browser. Export a backup first. Continue?")){state=structuredClone(defaultState);save()}}
+window.addEventListener("error",()=>{console.warn("SYCOO Academy encountered an unexpected error.")});
+document.getElementById("logDate").value=new Date().toISOString().slice(0,10);
+loadTheme();
+renderAll();
+
+/* SYCOO AI Assistant frontend. API key is never stored or sent from this browser. */
+(function initSycooAssistant(){
+  const launcher=document.getElementById("sycoo-ai-launcher");
+  const panel=document.getElementById("sycoo-ai-panel");
+  const closeBtn=document.getElementById("sycoo-ai-close");
+  const newBtn=document.getElementById("sycoo-ai-new");
+  const form=document.getElementById("sycoo-ai-form");
+  const input=document.getElementById("sycoo-ai-input");
+  const send=document.getElementById("sycoo-ai-send");
+  const messages=document.getElementById("sycoo-ai-messages");
+  const typing=document.getElementById("sycoo-ai-typing");
+  const status=document.getElementById("sycoo-ai-status");
+  let history=[];
+  let busy=false;
+
+  function openChat(open){
+    panel.classList.toggle("open",open);
+    launcher.setAttribute("aria-expanded",String(open));
+    if(open) setTimeout(()=>input.focus(),80);
+  }
+  function addMessage(role,text){
+    const node=document.createElement("div");
+    node.className="ai-msg "+(role==="user"?"user":"assistant");
+    node.textContent=text;
+    messages.appendChild(node);
+    messages.scrollTop=messages.scrollHeight;
+  }
+  function setBusy(value){
+    busy=value;send.disabled=value;input.disabled=value;
+    typing.style.display=value?"block":"none";
+    status.textContent=value?"Generating a reply…":"Academy learning assistant";
+  }
+  async function sendMessage(text){
+    const message=String(text||"").trim();
+    if(!message||busy)return;
+    addMessage("user",message);
+    history.push({role:"user",content:message});
+    input.value="";input.style.height="auto";setBusy(true);
+    try{
+      const response=await fetch("/api/chat",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({messages:history.slice(-24)})
+      });
+      const data=await response.json().catch(()=>({}));
+      if(!response.ok) throw new Error(data.error||"The assistant could not respond. Please try again.");
+      const answer=String(data.reply||"I couldn't create a reply. Please try again.");
+      addMessage("assistant",answer);
+      history.push({role:"assistant",content:answer});
+      if(history.length>24)history=history.slice(-24);
+    }catch(error){
+      const msg=error.message==="Failed to fetch"
+        ?"Cannot reach the AI server. Start the Node.js server and open this site through http://localhost:3000."
+        :error.message;
+      addMessage("assistant","Connection issue: "+msg);
+      history.pop();
+    }finally{setBusy(false);input.focus();}
+  }
+  launcher.addEventListener("click",()=>openChat(!panel.classList.contains("open")));
+  closeBtn.addEventListener("click",()=>openChat(false));
+  newBtn.addEventListener("click",()=>{
+    history=[];messages.replaceChildren();
+    addMessage("assistant","New chat started. What would you like to learn today?");
+    input.focus();
+  });
+  form.addEventListener("submit",event=>{event.preventDefault();sendMessage(input.value);});
+  input.addEventListener("keydown",event=>{
+    if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();form.requestSubmit();}
+  });
+  input.addEventListener("input",()=>{input.style.height="auto";input.style.height=Math.min(input.scrollHeight,120)+"px";});
+  document.getElementById("sycoo-ai-quick").addEventListener("click",event=>{
+    const btn=event.target.closest("button[data-prompt]");
+    if(btn)sendMessage(btn.dataset.prompt);
+  });
+})();
+
+</script></body></html>
